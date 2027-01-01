@@ -3,40 +3,236 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — DriveHub</title>
+  <title>Privacy Notice — Nguyen Van Thuong (Academic Homepage &amp; Personal Research Tools)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('nvt-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 48px auto; padding: 0 20px; line-height: 1.65; color: #1f2937; }
-    h1, h2 { color: #111827; }
-    a { color: #2563eb; text-decoration: none; }
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --ink: #16202a;
+      --ink-secondary: #3f4e5d;
+      --ink-muted: #64717e;
+      --accent: #103b54;
+      --bronze: #8f6229;
+      --border: #e4e0d8;
+      --border-strong: #d2ccc0;
+      --code-bg: #eceae4;
+      --topbar-bg: rgba(250, 249, 246, 0.92);
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e141c;
+      --surface: #141c27;
+      --ink: #e8edf2;
+      --ink-secondary: #b7c3d0;
+      --ink-muted: #8a99aa;
+      --accent: #7cc4e4;
+      --bronze: #d9a86c;
+      --border: #243142;
+      --border-strong: #324358;
+      --code-bg: #1e2a3a;
+      --topbar-bg: rgba(14, 20, 28, 0.92);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15.25px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 0.9rem; color: #6b7280; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+    .back-link {
+      font-size: 0.87rem;
+      font-weight: 500;
+    }
+
+    main {
+      max-width: 780px;
+      margin: 34px auto 64px;
+      padding: 0 24px;
+    }
+    article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 34px 36px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--bronze);
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+    .effective {
+      margin: 0 0 24px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+    h2 {
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      color: var(--ink);
+    }
+    h3 {
+      margin: 18px 0 6px;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+    p, li {
+      color: var(--ink-secondary);
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 14px;
+    }
+    li + li {
+      margin-top: 6px;
+    }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-strong);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+    @media (max-width: 680px) {
+      article { padding: 24px 20px; }
+      main { padding: 0 16px; }
+    }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy for DriveHub</h1>
-  <p><em>Effective Date: January 1, 2027</em></p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">Nguyen Van Thuong</a>
+      <a class="back-link" href="./index.html">&larr; Back to Academic Homepage</a>
+    </div>
+  </header>
 
-  <h2>1. Purpose &amp; Scope</h2>
-  <p>DriveHub is a personal desktop utility used exclusively by its owner on their own local Windows computer to mount and synchronize their own Google Drive files via the official Google Drive API (using <code>rclone</code>).</p>
+  <main>
+    <article>
+      <span class="eyebrow">Transparency &amp; Data Governance</span>
+      <h1>Privacy Notice — Academic Homepage &amp; Personal Research Tools</h1>
+      <p class="effective">Effective Date: January 1, 2027</p>
 
-  <h2>2. Data Accessed</h2>
-  <p>When authorized by the user through Google OAuth 2.0, DriveHub accesses Google Drive files, folders, and storage quota metadata strictly as requested by the user on their local machine.</p>
+      <h2>1. Academic Homepage (<code>aivietnam-aio-thuongnguyen.github.io</code>)</h2>
+      <p>
+        This website is a static personal academic homepage hosted via GitHub Pages. It does <strong>not</strong> use
+        advertising networks, behavioral tracking cookies, or third-party visitor analytics.
+      </p>
+      <ul>
+        <li>No personal visitor information is collected, stored, or sold by the site author.</li>
+        <li>Your browser's <code>localStorage</code> is used solely to remember your optional Light/Dark theme selection on your own device.</li>
+        <li>Static web hosting is provided by GitHub Pages, subject to <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's Privacy Statement</a>.</li>
+      </ul>
 
-  <h2>3. Data Storage &amp; Sharing</h2>
-  <ul>
-    <li>DriveHub does <strong>not</strong> operate any external web server, database, analytics, or telemetry service.</li>
-    <li>All OAuth tokens, configuration files, and temporary file caches remain strictly on the user's local computer.</li>
-    <li>No Google user data is collected, sold, transferred, or shared with any third party.</li>
-    <li>Google API data is used solely to perform user-initiated local file mounting, synchronization, and storage quota display in compliance with the Google API Services User Data Policy, including the Limited Use requirements.</li>
-  </ul>
+      <h2>2. Personal Local Research Utility (DriveHub)</h2>
+      <p>
+        In addition to this academic homepage, this domain serves as the verification home for <strong>DriveHub</strong>,
+        a private, owner-only Windows desktop utility developed for local research data management.
+      </p>
 
-  <h2>4. Revoking Access</h2>
-  <p>Users may revoke DriveHub's access at any time via <a href="https://myaccount.google.com/permissions">Google Account Permissions</a> and remove local credentials from their workstation.</p>
+      <h3>2.1 Purpose &amp; Scope</h3>
+      <p>
+        DriveHub is used exclusively by its owner on their own local Windows workstation to mount and synchronize
+        their personal Google Drive research directories via the official Google Drive API (powered by <code>rclone</code> and <code>WinFsp</code>).
+      </p>
 
-  <p><a href="./index.html">&larr; Back to Home</a></p>
+      <h3>2.2 Google User Data Accessed</h3>
+      <p>
+        When authorized by the user through Google OAuth 2.0, DriveHub accesses Google Drive files, folders, and storage
+        quota metadata strictly as initiated by the user on their local machine.
+      </p>
 
-  <footer>
-    &copy; 2027 Nguyen Van Thuong (AIVIETNAM-AIO-ThuongNguyen).
-  </footer>
+      <h3>2.3 Local-Only Storage, Zero Third-Party Sharing &amp; Limited Use</h3>
+      <ul>
+        <li>DriveHub does <strong>not</strong> operate any external web server, remote database, analytics, or telemetry service.</li>
+        <li>All OAuth tokens, configuration files, and temporary file caches remain strictly on the user's local computer.</li>
+        <li>No Google user data is collected, sold, transferred, or shared with any third party, nor used to train generalized AI/ML models.</li>
+        <li>DriveHub's use and transfer of information received from Google APIs strictly adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+      </ul>
+
+      <h3>2.4 Revoking Access</h3>
+      <p>
+        Access may be revoked at any time via <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Permissions</a>
+        and by removing local credentials from the workstation.
+      </p>
+
+      <footer>
+        <span>&copy; 2027 Nguyen Van Thuong · Pasteur Institute in Ho Chi Minh City, Vietnam</span>
+        <a href="./index.html">&larr; Return to Academic Homepage</a>
+      </footer>
+    </article>
+  </main>
 </body>
 </html>

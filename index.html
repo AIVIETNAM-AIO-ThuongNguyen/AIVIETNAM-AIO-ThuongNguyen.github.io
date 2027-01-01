@@ -6,23 +6,73 @@
   <meta name="google-site-verification" content="rpsnuaDI1JY94PaT_f5WELptwuGGH9k4dhPyvHwZTBQ" />
   <meta name="description" content="Academic homepage of Nguyen Van Thuong, R.Ph., B.Sc. — Biomedical Research Scientist at Pasteur Institute in Ho Chi Minh City focusing on clinical time-series modeling, computational immunology, and B-cell epitope prediction." />
   <title>Nguyen Van Thuong — Biomedical Research Scientist &amp; Computational AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('nvt-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
-      --bg: #f8f9fb;
+      --bg: #faf9f6;
       --surface: #ffffff;
-      --surface-subtle: #f3f6f9;
-      --ink: #142130;
-      --ink-secondary: #435366;
-      --ink-muted: #64748b;
-      --accent: #164e63;
-      --accent-soft: #ecfeff;
-      --accent-border: #bae6fd;
-      --border: #e2e8f0;
-      --warn-bg: #fffbeb;
-      --warn-border: #fde68a;
-      --warn-ink: #78350f;
+      --surface-subtle: #f3f1ec;
+      --ink: #16202a;
+      --ink-secondary: #3f4e5d;
+      --ink-muted: #64717e;
+      --accent: #103b54;
+      --accent-hover: #0a2a3d;
+      --accent-soft: #eef5f9;
+      --accent-border: #c5dbe8;
+      --bronze: #8f6229;
+      --bronze-soft: #f9f3ea;
+      --bronze-border: #e5d5bc;
+      --border: #e4e0d8;
+      --border-strong: #d2ccc0;
+      --warn-bg: #fcf8ec;
+      --warn-border: #e8d39a;
+      --warn-ink: #6e450e;
+      --code-bg: #eceae4;
+      --shadow-sm: 0 1px 2px rgba(22, 32, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(22, 32, 42, 0.06);
+      --topbar-bg: rgba(250, 249, 246, 0.9);
       --radius: 10px;
       --max-w: 980px;
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e141c;
+      --surface: #141c27;
+      --surface-subtle: #1a2433;
+      --ink: #e8edf2;
+      --ink-secondary: #b7c3d0;
+      --ink-muted: #8a99aa;
+      --accent: #7cc4e4;
+      --accent-hover: #a2d8f0;
+      --accent-soft: rgba(124, 196, 228, 0.11);
+      --accent-border: rgba(124, 196, 228, 0.28);
+      --bronze: #d9a86c;
+      --bronze-soft: rgba(217, 168, 108, 0.11);
+      --bronze-border: rgba(217, 168, 108, 0.28);
+      --border: #243142;
+      --border-strong: #324358;
+      --warn-bg: rgba(217, 168, 108, 0.09);
+      --warn-border: rgba(217, 168, 108, 0.34);
+      --warn-ink: #ebd0a7;
+      --code-bg: #1e2a3a;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.32);
+      --topbar-bg: rgba(14, 20, 28, 0.9);
     }
 
     * { box-sizing: border-box; }
@@ -32,17 +82,20 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 15.5px;
-      line-height: 1.68;
+      font-family: var(--font-sans);
+      font-size: 15.25px;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     a {
       color: var(--accent);
       text-decoration: none;
+      transition: color 0.15s ease;
     }
     a:hover {
+      color: var(--accent-hover);
       text-decoration: underline;
     }
 
@@ -50,9 +103,9 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
+      z-index: 30;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
@@ -66,17 +119,27 @@
       flex-wrap: wrap;
     }
     .brand {
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: var(--font-serif);
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       color: var(--ink);
       letter-spacing: -0.01em;
     }
-    .nav-links {
+    .brand:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-right {
       display: flex;
+      align-items: center;
       gap: 18px;
       flex-wrap: wrap;
-      font-size: 0.9rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
       font-weight: 500;
     }
     .nav-links a {
@@ -86,45 +149,79 @@
       color: var(--accent);
       text-decoration: none;
     }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .theme-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
 
     /* Main Container */
     .container {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 36px 24px 64px;
+      padding: 36px 24px 68px;
     }
 
-    /* Hero / Academic Profile Header */
+    /* Editorial Hero */
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
       border-radius: 14px;
-      padding: 34px 36px;
-      margin-bottom: 28px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      padding: 36px 38px 32px;
+      box-shadow: var(--shadow-md);
     }
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 24px;
-      flex-wrap: wrap;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 172px;
+      gap: 32px;
+      align-items: start;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--bronze);
+      margin-bottom: 8px;
     }
     .hero h1 {
       margin: 0 0 6px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 2rem;
-      line-height: 1.22;
+      font-family: var(--font-serif);
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 1.15;
       color: var(--ink);
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
     }
     .hero .vi-name {
       font-weight: 400;
       color: var(--ink-muted);
-      font-size: 1.15rem;
+      font-size: 1.2rem;
     }
     .hero .role {
-      margin: 0 0 6px;
+      margin: 0 0 5px;
       font-size: 1.02rem;
       font-weight: 600;
       color: var(--accent);
@@ -132,7 +229,22 @@
     .hero .affiliation {
       margin: 0 0 18px;
       color: var(--ink-secondary);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+    }
+    .portrait-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .portrait {
+      width: 172px;
+      height: 172px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 6px 18px rgba(16, 59, 84, 0.12);
+      background: var(--surface-subtle);
+      display: block;
     }
     .links-row {
       display: flex;
@@ -144,14 +256,14 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       color: var(--ink);
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 500;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
     .pill-link:hover {
       border-color: var(--accent);
@@ -162,34 +274,78 @@
     .hero-bio {
       margin: 0;
       color: var(--ink-secondary);
+      font-size: 0.96rem;
     }
     .hero-bio + .hero-bio {
       margin-top: 12px;
     }
 
-    /* Sections */
-    section {
-      margin-top: 34px;
+    /* Verified Academic Snapshot Strip */
+    .snapshot {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
     }
-    .section-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.38rem;
-      color: var(--ink);
-      margin: 0 0 14px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--border);
-      letter-spacing: -0.01em;
+    .snap-item {
+      padding-left: 12px;
+      border-left: 2px solid var(--bronze-border);
     }
-    .subsection-title {
-      font-size: 0.9rem;
+    .snap-value {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .snap-label {
+      margin-top: 3px;
+      font-size: 0.79rem;
+      line-height: 1.45;
       color: var(--ink-muted);
-      margin: 22px 0 10px;
     }
 
-    /* Grids */
+    /* Sections */
+    section {
+      margin-top: 44px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 9px;
+      margin-bottom: 18px;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .subsection-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--bronze);
+      margin: 26px 0 12px;
+    }
+
+    /* Grids & Research Focus Cards */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -203,46 +359,52 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
       border-radius: var(--radius);
       padding: 20px 22px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      box-shadow: var(--shadow-sm);
     }
     .card h3 {
       margin: 0 0 8px;
-      font-size: 1.02rem;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
       color: var(--ink);
+      line-height: 1.3;
     }
     .card p {
       margin: 0;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: var(--ink-secondary);
     }
     .tag {
       display: inline-block;
-      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
       font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-      margin-bottom: 8px;
-      letter-spacing: 0.01em;
+      border-radius: 4px;
+      background: var(--bronze-soft);
+      color: var(--bronze);
+      border: 1px solid var(--bronze-border);
+      margin-bottom: 9px;
     }
 
     /* Evidence Scope Notice */
     .notice {
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
-      border-left: 4px solid #d97706;
+      border-left: 3px solid var(--bronze);
       border-radius: 8px;
       padding: 12px 16px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: var(--warn-ink);
       margin-bottom: 18px;
     }
 
-    /* Featured Project Cards */
+    /* Featured Open Research Cards */
     .project-list {
       display: flex;
       flex-direction: column;
@@ -253,6 +415,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
     }
     .project-header {
       display: flex;
@@ -264,12 +427,14 @@
     }
     .project-header h3 {
       margin: 0;
-      font-size: 1.06rem;
+      font-family: var(--font-serif);
+      font-size: 1.16rem;
+      font-weight: 600;
       color: var(--ink);
     }
     .repo-badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       padding: 3px 9px;
@@ -278,81 +443,185 @@
     }
     .project-card p {
       margin: 6px 0;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       color: var(--ink-secondary);
     }
     .metrics {
       margin-top: 10px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       background: var(--surface-subtle);
-      border-radius: 8px;
-      font-size: 0.88rem;
+      border-left: 2px solid var(--accent-border);
+      border-radius: 6px;
+      font-size: 0.87rem;
       color: var(--ink);
     }
-    .metrics code,
-    .entry-desc code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84rem;
-      background: #e6eef5;
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background: var(--code-bg);
       padding: 1px 5px;
       border-radius: 4px;
     }
     .scope-line {
-      margin-top: 8px;
-      font-size: 0.83rem;
+      margin-top: 9px;
+      font-size: 0.82rem;
       color: var(--ink-muted);
     }
 
-    /* Publications & Conference Presentations */
-    .pub-list {
+    /* Journal-Style Publications List */
+    .pub-table {
       list-style: none;
       padding: 0;
       margin: 0;
+      border-top: 1px solid var(--border);
+    }
+    .pub-row {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: 18px;
+      padding: 16px 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pub-meta-col {
+      padding-top: 2px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      align-items: flex-start;
+      gap: 5px;
     }
-    .pub-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px 18px;
+    .pub-year {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .pub-type {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--bronze);
+      background: var(--bronze-soft);
+      border: 1px solid var(--bronze-border);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .pub-body {
       font-size: 0.93rem;
       color: var(--ink-secondary);
     }
     .pub-title {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.07rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.38;
+      margin-bottom: 4px;
+    }
+    .pub-authors {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      margin-bottom: 3px;
+    }
+    .self-author {
       color: var(--ink);
       font-weight: 600;
+      border-bottom: 1.5px solid var(--bronze);
+      padding-bottom: 0.5px;
+    }
+    .pub-venue {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
     }
     .pub-journal {
       font-style: italic;
       color: var(--ink);
+      font-weight: 500;
     }
-    .pub-year {
-      display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 1px 7px;
+    .pub-actions {
+      margin-top: 9px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .action-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
       border-radius: 5px;
-      margin-right: 6px;
-    }
-    .pub-type {
-      display: inline-block;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--accent);
+      font-family: var(--font-mono);
       font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--ink-secondary);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .action-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .action-pill.copied {
+      background: var(--bronze-soft);
+      border-color: var(--bronze);
+      color: var(--bronze);
+    }
+    .bibtex-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      padding: 1px 7px;
-      border-radius: 5px;
-      margin-right: 8px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+    }
+    .bibtex-box.open {
+      display: block;
     }
 
-    /* Timeline / Lists */
+    /* Editorial Timeline for Appointments */
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+      border-left: 1.5px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -30.5px;
+      top: 23px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+    }
+
+    /* Entries */
     .entry-list {
       display: flex;
       flex-direction: column;
@@ -363,6 +632,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
     }
     .entry-top {
       display: flex;
@@ -372,109 +642,167 @@
       flex-wrap: wrap;
     }
     .entry-title {
+      font-family: var(--font-serif);
       font-weight: 600;
       color: var(--ink);
-      font-size: 0.97rem;
+      font-size: 1.05rem;
+      line-height: 1.3;
     }
     .entry-date {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: var(--ink-muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: var(--font-mono);
     }
     .entry-org {
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: var(--accent);
-      margin-top: 2px;
+      font-weight: 500;
+      margin-top: 3px;
     }
     .entry-desc {
-      margin: 6px 0 0;
+      margin: 7px 0 0;
       font-size: 0.9rem;
       color: var(--ink-secondary);
     }
 
-    /* Utilities / Footer */
-    .utility-note {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      font-size: 0.88rem;
-      color: var(--ink-secondary);
-    }
+    /* Footer */
     footer {
-      margin-top: 44px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+      margin-top: 52px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-strong);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       color: var(--ink-muted);
     }
+    footer a {
+      color: var(--ink-secondary);
+    }
+    footer a:hover {
+      color: var(--accent);
+    }
 
+    /* Responsive */
     @media (max-width: 780px) {
       .hero { padding: 24px 20px; }
-      .hero h1 { font-size: 1.6rem; }
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .portrait-wrap { order: -1; align-items: flex-start; }
+      .portrait { width: 128px; height: 128px; }
+      .hero h1 { font-size: 1.75rem; }
+      .snapshot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .pub-row { grid-template-columns: 1fr; gap: 6px; }
+      .pub-meta-col { flex-direction: row; align-items: center; }
       .container { padding: 24px 16px 48px; }
+    }
+
+    /* Clean Academic Print / PDF Output */
+    @media print {
+      .topbar, .theme-btn, .pub-actions, .bibtex-box { display: none !important; }
+      body { background: #ffffff !important; color: #111111 !important; font-size: 10.5pt; }
+      .container { max-width: 100%; padding: 0; }
+      .hero, .card, .project-card, .timeline-item, .entry {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      a { color: #111111 !important; text-decoration: none !important; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">Nguyen Van Thuong</div>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#about">About</a>
-        <a href="#research">Research Focus</a>
-        <a href="#projects">Open Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#experience">Appointments</a>
-        <a href="#education">Education</a>
-      </nav>
+      <a class="brand" href="#about">Nguyen Van Thuong</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#research">Research</a>
+          <a href="#projects">Open Science</a>
+          <a href="#publications">Publications</a>
+          <a href="#experience">Appointments</a>
+          <a href="#education">Education</a>
+        </nav>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle Light and Dark Theme">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Hero / About -->
+    <!-- Editorial Academic Hero -->
     <section id="about" class="hero">
-      <div class="hero-top">
+      <div class="hero-grid">
         <div>
+          <span class="eyebrow">Academic Profile &amp; Research Portfolio</span>
           <h1>Nguyen Van Thuong, R.Ph., B.Sc. <span class="vi-name">(Nguyễn Văn Thương)</span></h1>
           <p class="role">Biomedical Research Scientist · Translational Immunology &amp; Clinical / Biomedical AI</p>
           <p class="affiliation">
             Department of Microbiology &amp; Immunology · Pasteur Institute in Ho Chi Minh City (PIHCMC), Vietnam
           </p>
+
+          <div class="links-row">
+            <a class="pill-link" href="https://orcid.org/0000-0002-4725-3334" target="_blank" rel="noopener">ORCID · 0000-0002-4725-3334</a>
+            <a class="pill-link" href="https://scholar.google.com/citations?user=h7Fe3M0AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+            <a class="pill-link" href="https://github.com/AIVIETNAM-AIO-ThuongNguyen" target="_blank" rel="noopener">GitHub (AIO 2026)</a>
+            <a class="pill-link" href="https://www.linkedin.com/in/nguyen-van-thuong-04582360/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="pill-link" href="mailto:thuongnv01@pasteurhcm.edu.vn">Institutional Email</a>
+          </div>
+
+          <p class="hero-bio">
+            I am a biomedical research scientist and licensed pharmacist with <strong>19+ years of experience</strong> at the
+            <strong>Pasteur Institute in Ho Chi Minh City (PIHCMC)</strong> specializing in infectious disease immunology,
+            microbiology, vaccine quality control, laboratory quality systems (<strong>ISO 15189</strong>, <strong>ISO/IEC 17043</strong>,
+            <strong>ISO 35001</strong>), and biorisk management (<strong>IFBA Certified Biorisk Management Professional</strong>, 2023).
+          </p>
+          <p class="hero-bio">
+            My computational research integrates wet-lab immunological domain rigor with reproducible machine learning—focusing
+            currently on <strong>clinical &amp; biomedical time-series modeling</strong> and <strong>computational B-cell epitope prediction</strong>,
+            alongside calibrated clinical prognostic modeling and evidence-grounded biomedical retrieval systems with strict
+            data-leakage controls and transparent statistical validation.
+          </p>
+        </div>
+
+        <div class="portrait-wrap">
+          <img
+            src="./assets/portrait.svg"
+            alt="Academic portrait of Nguyen Van Thuong, R.Ph., B.Sc."
+            class="portrait"
+            width="172"
+            height="172"
+          />
         </div>
       </div>
 
-      <div class="links-row">
-        <a class="pill-link" href="https://orcid.org/0000-0002-4725-3334" target="_blank" rel="noopener">ORCID: 0000-0002-4725-3334</a>
-        <a class="pill-link" href="https://scholar.google.com/citations?user=h7Fe3M0AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-        <a class="pill-link" href="https://github.com/AIVIETNAM-AIO-ThuongNguyen" target="_blank" rel="noopener">GitHub (AIO 2026)</a>
-        <a class="pill-link" href="https://www.linkedin.com/in/nguyen-van-thuong-04582360/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="pill-link" href="mailto:thuongnv01@pasteurhcm.edu.vn">Institutional Email</a>
+      <div class="snapshot" aria-label="Verified Academic Highlights">
+        <div class="snap-item">
+          <div class="snap-value">19+ Years</div>
+          <div class="snap-label">Pasteur Institute HCMC · Immunology, Microbiology &amp; Vaccine QC</div>
+        </div>
+        <div class="snap-item">
+          <div class="snap-value">5 Articles · 4 Talks</div>
+          <div class="snap-label">Peer-Reviewed Publications &amp; International Conference Presentations</div>
+        </div>
+        <div class="snap-item">
+          <div class="snap-value">ISO 15189 / 17043 / 35001</div>
+          <div class="snap-label">National Lab Quality Systems, BAC-EQAS &amp; IFBA Biorisk Certification</div>
+        </div>
+        <div class="snap-item">
+          <div class="snap-value">CGPA 3.85 / 4.00</div>
+          <div class="snap-label">EPGPDS IIIT Bangalore (DL) · M.Sc. LJMU (Thesis Submitted)</div>
+        </div>
       </div>
-
-      <p class="hero-bio">
-        I am a biomedical research scientist and licensed pharmacist with <strong>19+ years of experience</strong> at the
-        <strong>Pasteur Institute in Ho Chi Minh City (PIHCMC)</strong> specializing in infectious disease immunology,
-        microbiology, vaccine quality control, laboratory quality systems (<strong>ISO 15189</strong>, <strong>ISO/IEC 17043</strong>,
-        <strong>ISO 35001</strong>), and biorisk management (<strong>IFBA Professional Certification</strong>, 2023).
-      </p>
-      <p class="hero-bio">
-        My computational research integrates wet-lab immunological domain rigor with reproducible machine learning—focusing
-        currently on <strong>clinical &amp; biomedical time-series modeling</strong> and <strong>computational B-cell epitope prediction</strong>,
-        alongside calibrated clinical prognostic modeling and evidence-grounded biomedical retrieval systems with strict
-        data-leakage controls and transparent statistical validation.
-      </p>
     </section>
 
     <!-- Research Focus -->
     <section id="research">
-      <h2 class="section-title">Current Research Focus</h2>
+      <div class="section-head">
+        <h2 class="section-title">Current Research Focus</h2>
+        <span class="section-kicker">Domain &amp; Methods</span>
+      </div>
       <div class="grid-2">
         <article class="card">
           <span class="tag">Active Research</span>
@@ -516,7 +844,10 @@
 
     <!-- Open Computational Research -->
     <section id="projects">
-      <h2 class="section-title">Selected Open Computational Research</h2>
+      <div class="section-head">
+        <h2 class="section-title">Selected Open Computational Research</h2>
+        <span class="section-kicker">Reproducible Benchmarks</span>
+      </div>
 
       <div class="notice">
         <strong>Evidence Scope Notice:</strong> All computational repositories listed below represent <em>in silico</em>,
@@ -581,81 +912,208 @@
 
     <!-- Publications & International Presentations -->
     <section id="publications">
-      <h2 class="section-title">Publications &amp; International Presentations</h2>
+      <div class="section-head">
+        <h2 class="section-title">Publications &amp; International Presentations</h2>
+        <span class="section-kicker">CrossRef-Verified Citations</span>
+      </div>
 
       <h3 class="subsection-title">Selected Peer-Reviewed Journal Articles</h3>
-      <ol class="pub-list">
-        <li class="pub-item">
-          <span class="pub-year">2020</span>
-          Manh, Dao Huy; Weiss, Lan Nguyen; <strong>van Thuong, Nguyen</strong>; Mizukami, Shusaku; Dumre, Shyam Prakash; Luong, Quang Chan <em>et al.</em>
-          <span class="pub-title">Kinetics of CD4+ T Helper and CD8+ Effector T Cell Responses in Acute Dengue Patients.</span>
-          <span class="pub-journal">Frontiers in Immunology</span>, 11.
-          DOI: <a href="https://doi.org/10.3389/fimmu.2020.01980" target="_blank" rel="noopener">10.3389/fimmu.2020.01980</a>
+      <ol class="pub-table">
+        <li class="pub-row">
+          <div class="pub-meta-col">
+            <span class="pub-year">2020</span>
+            <span class="pub-type">Article</span>
+          </div>
+          <div class="pub-body">
+            <span class="pub-title">Kinetics of CD4+ T Helper and CD8+ Effector T Cell Responses in Acute Dengue Patients</span>
+            <span class="pub-authors">Manh, Dao Huy; Weiss, Lan Nguyen; <span class="self-author">Thuong, Nguyen Van</span>; Mizukami, Shusaku; Dumre, Shyam Prakash; Luong, Quang Chan <em>et al.</em></span>
+            <span class="pub-venue"><span class="pub-journal">Frontiers in Immunology</span>, 11, 1980.</span>
+            <div class="pub-actions">
+              <a class="action-pill" href="https://doi.org/10.3389/fimmu.2020.01980" target="_blank" rel="noopener">DOI: 10.3389/fimmu.2020.01980</a>
+              <button class="action-pill" type="button" data-copy-bib="bib-manh2020">Copy BibTeX</button>
+              <button class="action-pill" type="button" data-toggle-bib="bib-manh2020" aria-expanded="false">BibTeX</button>
+            </div>
+            <pre id="bib-manh2020" class="bibtex-box">@article{manh2020kinetics,
+  title     = {Kinetics of CD4+ T Helper and CD8+ Effector T Cell Responses in Acute Dengue Patients},
+  author    = {Manh, Dao Huy and Weiss, Lan Nguyen and Thuong, Nguyen Van and Mizukami, Shusaku and Dumre, Shyam Prakash and Luong, Quang Chan and Thanh, Le Chi and Thang, Cao Minh and Huu, Pham Thanh and Phuc, Le Hong and Nhung, Cao Thi Hong and Mai, Nguyen Thi and Truong, Nguyen Quang and Ngu, Vu Thien Thu and Quoc, Do Kien and Ha, Tran Thi Ngoc and Ton, Tran and An, Tran Van and Halhouli, Oday and Quynh, Le Nhat and Kamel, Mohamed Gomaa and Karbwang, Juntra and Huong, Vu Thi Que and Huy, Nguyen Tien and Hirayama, Kenji},
+  journal   = {Frontiers in Immunology},
+  volume    = {11},
+  pages     = {1980},
+  year      = {2020},
+  doi       = {10.3389/fimmu.2020.01980}
+}</pre>
+          </div>
         </li>
-        <li class="pub-item">
-          <span class="pub-year">2020</span>
-          Diep, Tai The; Jensen, Owen; <strong>van Thuong, Nguyen</strong>; Nhi, Nguyen Thi Ngoc; Thu, Nguyen Ngoc Anh; Quang, Vo Ngoc <em>et al.</em>
-          <span class="pub-title">Sero-evaluation of immune responses to <em>Vibrio cholerae</em> in a postelimination setting.</span>
-          <span class="pub-journal">Open Forum Infectious Diseases</span>.
-          DOI: <a href="https://doi.org/10.1093/ofid/ofaa136" target="_blank" rel="noopener">10.1093/ofid/ofaa136</a>
+
+        <li class="pub-row">
+          <div class="pub-meta-col">
+            <span class="pub-year">2020</span>
+            <span class="pub-type">Article</span>
+          </div>
+          <div class="pub-body">
+            <span class="pub-title">Sero-evaluation of Immune Responses to <em>Vibrio cholerae</em> in a Postelimination Setting</span>
+            <span class="pub-authors">Diep, Tai The; Jensen, Owen; <span class="self-author">Van Thuong, Nguyen</span>; Nhi, Nguyen Thi Ngoc; Thu, Nguyen Ngoc Anh; Quang, Vo Ngoc <em>et al.</em></span>
+            <span class="pub-venue"><span class="pub-journal">Open Forum Infectious Diseases</span>, 7(5), ofaa136.</span>
+            <div class="pub-actions">
+              <a class="action-pill" href="https://doi.org/10.1093/ofid/ofaa136" target="_blank" rel="noopener">DOI: 10.1093/ofid/ofaa136</a>
+              <button class="action-pill" type="button" data-copy-bib="bib-diep2020">Copy BibTeX</button>
+              <button class="action-pill" type="button" data-toggle-bib="bib-diep2020" aria-expanded="false">BibTeX</button>
+            </div>
+            <pre id="bib-diep2020" class="bibtex-box">@article{diep2020sero,
+  title     = {Sero-evaluation of Immune Responses to {Vibrio cholerae} in a Postelimination Setting},
+  author    = {Diep, Tai The and Jensen, Owen and Van Thuong, Nguyen and Nhi, Nguyen Thi Ngoc and Thu, Nguyen Ngoc Anh and Quang, Vo Ngoc and Hieu, Truong Cong and Thang, Hoang Anh and Thuy, Nguyen Dieu and Thang, Ho Vinh and Tuyen, Ho Trung and Ngan, Le Dang and Ha, Nguyen Thi Thanh and Dung, Than Duc and Anderson, Cole P and Azman, Andrew S and Leung, Daniel T},
+  journal   = {Open Forum Infectious Diseases},
+  volume    = {7},
+  number    = {5},
+  pages     = {ofaa136},
+  year      = {2020},
+  doi       = {10.1093/ofid/ofaa136}
+}</pre>
+          </div>
         </li>
-        <li class="pub-item">
-          <span class="pub-year">2019</span>
-          Phuong, Nguyen Thi Ngoc; Manh, Dao Huy; Dumre, Shyam Prakash; Mizukami, Shusaku; Weiss, Lan Nguyen; <strong>van Thuong, Nguyen</strong> <em>et al.</em>
-          <span class="pub-title">Plasma cell-free DNA: a potential biomarker for early prediction of severe dengue.</span>
-          <span class="pub-journal">Annals of Clinical Microbiology and Antimicrobials</span>, 18(1), p. 10.
-          DOI: <a href="https://doi.org/10.1186/s12941-019-0309-x" target="_blank" rel="noopener">10.1186/s12941-019-0309-x</a>
+
+        <li class="pub-row">
+          <div class="pub-meta-col">
+            <span class="pub-year">2019</span>
+            <span class="pub-type">Article</span>
+          </div>
+          <div class="pub-body">
+            <span class="pub-title">Plasma cell-free DNA: a potential biomarker for early prediction of severe dengue</span>
+            <span class="pub-authors">Phuong, Nguyen Thi Ngoc; Manh, Dao Huy; Dumre, Shyam Prakash; Mizukami, Shusaku; Weiss, Lan Nguyen; <span class="self-author">Van Thuong, Nguyen</span> <em>et al.</em></span>
+            <span class="pub-venue"><span class="pub-journal">Annals of Clinical Microbiology and Antimicrobials</span>, 18(1), 10.</span>
+            <div class="pub-actions">
+              <a class="action-pill" href="https://doi.org/10.1186/s12941-019-0309-x" target="_blank" rel="noopener">DOI: 10.1186/s12941-019-0309-x</a>
+              <button class="action-pill" type="button" data-copy-bib="bib-phuong2019">Copy BibTeX</button>
+              <button class="action-pill" type="button" data-toggle-bib="bib-phuong2019" aria-expanded="false">BibTeX</button>
+            </div>
+            <pre id="bib-phuong2019" class="bibtex-box">@article{phuong2019plasma,
+  title     = {Plasma cell-free DNA: a potential biomarker for early prediction of severe dengue},
+  author    = {Phuong, Nguyen Thi Ngoc and Manh, Dao Huy and Dumre, Shyam Prakash and Mizukami, Shusaku and Weiss, Lan Nguyen and Van Thuong, Nguyen and Ha, Tran Thi Ngoc and Phuc, Le Hong and Van An, Tran and Tieu, Thuan Minh and Kamel, Mohamed Gomaa and Morra, Mostafa Ebraheem and Huong, Vu Thi Que and Huy, Nguyen Tien and Hirayama, Kenji},
+  journal   = {Annals of Clinical Microbiology and Antimicrobials},
+  volume    = {18},
+  number    = {1},
+  pages     = {10},
+  year      = {2019},
+  doi       = {10.1186/s12941-019-0309-x}
+}</pre>
+          </div>
         </li>
-        <li class="pub-item">
-          <span class="pub-year">2016</span>
-          Vuong, Nguyen Lam; Manh, Dao Huy; Mai, Nguyen Thi; Le Phuc, Hong; van Luong, Thuy; Quan, Vo Duy; <strong>van Thuong, Nguyen</strong> <em>et al.</em>
-          <span class="pub-title">Criteria of "persistent vomiting" in the WHO 2009 warning signs for dengue case classification.</span>
-          <span class="pub-journal">Tropical Medicine and Health</span>, 44, p. 14.
-          DOI: <a href="https://doi.org/10.1186/s41182-016-0014-9" target="_blank" rel="noopener">10.1186/s41182-016-0014-9</a>
+
+        <li class="pub-row">
+          <div class="pub-meta-col">
+            <span class="pub-year">2016</span>
+            <span class="pub-type">Article</span>
+          </div>
+          <div class="pub-body">
+            <span class="pub-title">Criteria of &ldquo;persistent vomiting&rdquo; in the WHO 2009 warning signs for dengue case classification</span>
+            <span class="pub-authors">Vuong, Nguyen Lam; Manh, Dao Huy; Mai, Nguyen Thi; Phuc, Le Hong; Luong, Van Thuy; Quan, Vo Duy; <span class="self-author">Thuong, Nguyen Van</span> <em>et al.</em></span>
+            <span class="pub-venue"><span class="pub-journal">Tropical Medicine and Health</span>, 44(1), 14.</span>
+            <div class="pub-actions">
+              <a class="action-pill" href="https://doi.org/10.1186/s41182-016-0014-9" target="_blank" rel="noopener">DOI: 10.1186/s41182-016-0014-9</a>
+              <button class="action-pill" type="button" data-copy-bib="bib-vuong2016">Copy BibTeX</button>
+              <button class="action-pill" type="button" data-toggle-bib="bib-vuong2016" aria-expanded="false">BibTeX</button>
+            </div>
+            <pre id="bib-vuong2016" class="bibtex-box">@article{vuong2016criteria,
+  title     = {Criteria of ``persistent vomiting'' in the {WHO} 2009 warning signs for dengue case classification},
+  author    = {Vuong, Nguyen Lam and Manh, Dao Huy and Mai, Nguyen Thi and Phuc, Le Hong and Luong, Van Thuy and Quan, Vo Duy and Thuong, Nguyen Van and Lan, Nguyen Thi Phuong and Nhon, Cao Thi My and Mizukami, Shusaku and Doan, Nguyen Ngoc and Huong, Vu Thi Que and Huy, Nguyen Tien and Hirayama, Kenji},
+  journal   = {Tropical Medicine and Health},
+  volume    = {44},
+  number    = {1},
+  pages     = {14},
+  year      = {2016},
+  doi       = {10.1186/s41182-016-0014-9}
+}</pre>
+          </div>
         </li>
-        <li class="pub-item">
-          <span class="pub-year">2016</span>
-          Nhi, Dang My; Huy, Nguyen Tien; Ohyama, Kaname; Kimura, Daisuke; Lan, Nguyen Thi Phuong; Uchida, Leo; <strong>van Thuong, Nguyen</strong> <em>et al.</em>
-          <span class="pub-title">A Proteomic Approach Identifies Candidate Early Biomarkers to Predict Severe Dengue in Children.</span>
-          <span class="pub-journal">PLoS Neglected Tropical Diseases</span>, 10(2), e0004435.
-          DOI: <a href="https://doi.org/10.1371/journal.pntd.0004435" target="_blank" rel="noopener">10.1371/journal.pntd.0004435</a>
+
+        <li class="pub-row">
+          <div class="pub-meta-col">
+            <span class="pub-year">2016</span>
+            <span class="pub-type">Article</span>
+          </div>
+          <div class="pub-body">
+            <span class="pub-title">A Proteomic Approach Identifies Candidate Early Biomarkers to Predict Severe Dengue in Children</span>
+            <span class="pub-authors">Nhi, Dang My; Huy, Nguyen Tien; Ohyama, Kaname; Kimura, Daisuke; Lan, Nguyen Thi Phuong; Uchida, Leo; <span class="self-author">Thuong, Nguyen Van</span> <em>et al.</em></span>
+            <span class="pub-venue"><span class="pub-journal">PLOS Neglected Tropical Diseases</span>, 10(2), e0004435.</span>
+            <div class="pub-actions">
+              <a class="action-pill" href="https://doi.org/10.1371/journal.pntd.0004435" target="_blank" rel="noopener">DOI: 10.1371/journal.pntd.0004435</a>
+              <button class="action-pill" type="button" data-copy-bib="bib-nhi2016">Copy BibTeX</button>
+              <button class="action-pill" type="button" data-toggle-bib="bib-nhi2016" aria-expanded="false">BibTeX</button>
+            </div>
+            <pre id="bib-nhi2016" class="bibtex-box">@article{nhi2016proteomic,
+  title     = {A Proteomic Approach Identifies Candidate Early Biomarkers to Predict Severe Dengue in Children},
+  author    = {Nhi, Dang My and Huy, Nguyen Tien and Ohyama, Kaname and Kimura, Daisuke and Lan, Nguyen Thi Phuong and Uchida, Leo and Thuong, Nguyen Van and Nhon, Cao Thi My and Phuc, Le Hong and Mai, Nguyen Thi and Mizukami, Shusaku and Bao, Lam Quoc and Doan, Nguyen Ngoc and Binh, Nguyen Van Thanh and Quang, Luong Chan and Karbwang, Juntra and Yui, Katsuyuki and Morita, Kouichi and Huong, Vu Thi Que and Hirayama, Kenji},
+  journal   = {PLOS Neglected Tropical Diseases},
+  volume    = {10},
+  number    = {2},
+  pages     = {e0004435},
+  year      = {2016},
+  doi       = {10.1371/journal.pntd.0004435}
+}</pre>
+          </div>
         </li>
       </ol>
 
       <h3 class="subsection-title">Selected International Conference Presentations</h3>
-      <ol class="pub-list">
-        <li class="pub-item">
-          <span class="pub-year">2019</span><span class="pub-type">Poster</span>
-          <strong>Nguyen, V.T.</strong>, Nguyen, Q.T., Nguyen, H.V., Nguyen, T.N.N., Nguyen, N.A.T., Vo, T.T.L., Diep, T.T.
-          <span class="pub-title">The Bacteriology External Quality Assessment Schemes (BAC-EQAS): An Essential Tool for Improving Laboratory Quality and the Ability to Detect Infectious Disease.</span>
-          <span class="pub-journal">US-Japan Cooperative Medical Sciences Program, 21st International Conference on Emerging Infectious Diseases in the Pacific Rim</span>, Hanoi, Vietnam.
+      <ol class="pub-table">
+        <li class="pub-row">
+          <div class="pub-meta-col">
+            <span class="pub-year">2019</span>
+            <span class="pub-type">Poster</span>
+          </div>
+          <div class="pub-body">
+            <span class="pub-title">The Bacteriology External Quality Assessment Schemes (BAC-EQAS): An Essential Tool for Improving Laboratory Quality and the Ability to Detect Infectious Disease</span>
+            <span class="pub-authors"><span class="self-author">Nguyen, V.T.</span>, Nguyen, Q.T., Nguyen, H.V., Nguyen, T.N.N., Nguyen, N.A.T., Vo, T.T.L., Diep, T.T.</span>
+            <span class="pub-venue"><span class="pub-journal">US-Japan Cooperative Medical Sciences Program, 21st International Conference on Emerging Infectious Diseases in the Pacific Rim</span>, Hanoi, Vietnam.</span>
+          </div>
         </li>
-        <li class="pub-item">
-          <span class="pub-year">2019</span><span class="pub-type">Poster</span>
-          Diep, T.T., <strong>Nguyen, V.T.</strong>, <em>et al.</em>
-          <span class="pub-title">Dried Blood Spots for Surveillance of <em>Vibrio cholerae</em> O1 Seroprevalence in Southern Vietnam.</span>
-          <span class="pub-journal">US-Japan Cooperative Medical Sciences Program, 21st International Conference on Emerging Infectious Diseases</span>, Hanoi, Vietnam.
+
+        <li class="pub-row">
+          <div class="pub-meta-col">
+            <span class="pub-year">2019</span>
+            <span class="pub-type">Poster</span>
+          </div>
+          <div class="pub-body">
+            <span class="pub-title">Dried Blood Spots for Surveillance of <em>Vibrio cholerae</em> O1 Seroprevalence in Southern Vietnam</span>
+            <span class="pub-authors">Diep, T.T., <span class="self-author">Nguyen, V.T.</span>, <em>et al.</em></span>
+            <span class="pub-venue"><span class="pub-journal">US-Japan Cooperative Medical Sciences Program, 21st International Conference on Emerging Infectious Diseases</span>, Hanoi, Vietnam.</span>
+          </div>
         </li>
-        <li class="pub-item">
-          <span class="pub-year">2014</span><span class="pub-type">Oral</span>
-          Lan, N.T.P., <strong>Nguyen, V.T.</strong>, <em>et al.</em>
-          <span class="pub-title">Cell-mediated Immunity in Dengue Virus Infection: Implications for Vaccine Development.</span>
-          <span class="pub-journal">Asian-African Research Forum on Emerging and Re-emerging Infections</span>, Nagasaki, Japan.
+
+        <li class="pub-row">
+          <div class="pub-meta-col">
+            <span class="pub-year">2014</span>
+            <span class="pub-type">Oral</span>
+          </div>
+          <div class="pub-body">
+            <span class="pub-title">Cell-mediated Immunity in Dengue Virus Infection: Implications for Vaccine Development</span>
+            <span class="pub-authors">Lan, N.T.P., <span class="self-author">Nguyen, V.T.</span>, <em>et al.</em></span>
+            <span class="pub-venue"><span class="pub-journal">Asian-African Research Forum on Emerging and Re-emerging Infections</span>, Nagasaki, Japan.</span>
+          </div>
         </li>
-        <li class="pub-item">
-          <span class="pub-year">2013</span><span class="pub-type">Poster</span>
-          <strong>Nguyen, V.T.</strong>, Lan, N.T.P., <em>et al.</em>
-          <span class="pub-title">Proportion of T helper 1 and T helper 2 Cells May Determine Clinical Course in Acute Dengue Infection.</span>
-          <span class="pub-journal">54th Annual Meeting of the Japanese Society of Tropical Medicine</span>, Tokyo, Japan.
+
+        <li class="pub-row">
+          <div class="pub-meta-col">
+            <span class="pub-year">2013</span>
+            <span class="pub-type">Poster</span>
+          </div>
+          <div class="pub-body">
+            <span class="pub-title">Proportion of T helper 1 and T helper 2 Cells May Determine Clinical Course in Acute Dengue Infection</span>
+            <span class="pub-authors"><span class="self-author">Nguyen, V.T.</span>, Lan, N.T.P., <em>et al.</em></span>
+            <span class="pub-venue"><span class="pub-journal">54th Annual Meeting of the Japanese Society of Tropical Medicine</span>, Tokyo, Japan.</span>
+          </div>
         </li>
       </ol>
     </section>
 
     <!-- Research Appointments & Fellowships -->
     <section id="experience">
-      <h2 class="section-title">Research Appointments, Fellowships &amp; Institutional Service</h2>
-      <div class="entry-list">
-        <div class="entry">
+      <div class="section-head">
+        <h2 class="section-title">Research Appointments, Fellowships &amp; Institutional Service</h2>
+        <span class="section-kicker">Career Timeline</span>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
           <div class="entry-top">
             <span class="entry-title">Research Scientist &amp; Training Staff for Biosafety and Laboratory Quality Improvement</span>
             <span class="entry-date">2005 – Present (Training Staff: 2012 – Present)</span>
@@ -669,7 +1127,7 @@
           </p>
         </div>
 
-        <div class="entry">
+        <div class="timeline-item">
           <div class="entry-top">
             <span class="entry-title">Biorisk Management Consultant</span>
             <span class="entry-date">2023 – Present</span>
@@ -681,7 +1139,7 @@
           </p>
         </div>
 
-        <div class="entry">
+        <div class="timeline-item">
           <div class="entry-top">
             <span class="entry-title">JICA Knowledge Co-Creation Program Fellow — Pathogen WGS &amp; Bioinformatics</span>
             <span class="entry-date">Jul – Aug 2019 (3 weeks)</span>
@@ -695,7 +1153,7 @@
           </p>
         </div>
 
-        <div class="entry">
+        <div class="timeline-item">
           <div class="entry-top">
             <span class="entry-title">Research Assistant — MHC Class I Epitope Discovery</span>
             <span class="entry-date">Dec 2012 – Mar 2013</span>
@@ -713,9 +1171,12 @@
       </div>
     </section>
 
-    <!-- Education, Intensive Training & Credentials (strictly separated) -->
+    <!-- Education, Intensive Training & Credentials -->
     <section id="education">
-      <h2 class="section-title">Education, Specialized Training &amp; Professional Credentials</h2>
+      <div class="section-head">
+        <h2 class="section-title">Education, Specialized Training &amp; Professional Credentials</h2>
+        <span class="section-kicker">Degrees &amp; Training</span>
+      </div>
 
       <h3 class="subsection-title">Academic Degrees &amp; Postgraduate Programs</h3>
       <div class="grid-2">
@@ -867,24 +1328,92 @@
       </div>
     </section>
 
-    <!-- Research Infrastructure / Personal Utility Note (keeps Google OAuth Branding valid) -->
-    <section id="utilities">
-      <h2 class="section-title">Personal Research Utilities</h2>
-      <div class="utility-note">
-        <strong>DriveHub (Personal Local Desktop Utility):</strong> Private local-only Windows desktop utility built on
-        <code>rclone</code> and <code>WinFsp</code> to manage personal cloud research storage and reproducible dataset synchronization
-        without external servers or third-party data collection. See the <a href="./privacy.html">DriveHub Privacy Policy</a>.
-      </div>
-    </section>
-
     <footer>
       <span>&copy; 2027 Nguyen Van Thuong · Pasteur Institute in Ho Chi Minh City, Vietnam</span>
       <span>
         <a href="https://github.com/AIVIETNAM-AIO-ThuongNguyen" target="_blank" rel="noopener">GitHub</a> &middot;
         <a href="https://orcid.org/0000-0002-4725-3334" target="_blank" rel="noopener">ORCID</a> &middot;
-        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://scholar.google.com/citations?user=h7Fe3M0AAAAJ" target="_blank" rel="noopener">Scholar</a> &middot;
+        <a href="./privacy.html">Privacy Notice</a>
       </span>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      var icon = document.getElementById('themeIcon');
+      var label = document.getElementById('themeLabel');
+
+      var moonSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var sunSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+
+      function syncThemeUI() {
+        var isDark = root.getAttribute('data-theme') === 'dark';
+        icon.innerHTML = isDark ? sunSvg : moonSvg;
+        label.textContent = isDark ? 'Light' : 'Dark';
+      }
+
+      syncThemeUI();
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('nvt-theme', next); } catch (e) {}
+          syncThemeUI();
+        });
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll('[data-copy-bib]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var pre = document.getElementById(button.getAttribute('data-copy-bib'));
+          if (!pre) return;
+          var text = pre.textContent.trim();
+          var done = function () {
+            var orig = button.textContent;
+            button.textContent = 'Copied \u2713';
+            button.classList.add('copied');
+            setTimeout(function () {
+              button.textContent = orig;
+              button.classList.remove('copied');
+            }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () {
+              fallbackCopy(text);
+              done();
+            });
+          } else {
+            fallbackCopy(text);
+            done();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-toggle-bib]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var pre = document.getElementById(button.getAttribute('data-toggle-bib'));
+          if (!pre) return;
+          var isOpen = pre.classList.toggle('open');
+          button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          button.textContent = isOpen ? 'Hide BibTeX' : 'BibTeX';
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
